@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – Hannah Leah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="forms-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html"><i class="fas fa-star"></i> Hannah Leah</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link"        href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link"        href="about.html">About Me</a></li>
+      </ul>
+      <div class="nav-btn-wrap">
+        <a href="register.html" class="btn-nav btn-nav-outline">Register</a>
+        <a href="login.html"    class="btn-nav btn-nav-solid">Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BODY  (every fieldset from forms.html kept intact) -->
+<div class="page-wrapper">
+  <div class="forms-container">
+
+    <h1>Register Here!</h1>
+
+    <!-- action="login.html" : clicking Register redirects to the Login page -->
+    <form action="login.html" method="get" autocomplete="on" target="_self">
+
+      <!-- Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <label for="fullname">Full Name <span class="required-mark">*</span></label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+
+        <label for="email">Email Address <span class="required-mark">*</span></label>
+        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" placeholder="+1 (555) 123-4567" maxlength="15">
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" placeholder="18" min="18" max="100">
+
+        <label for="birthdate">Date of Birth</label>
+        <input type="date" id="birthdate" name="birthdate">
+      </fieldset>
+
+      <!-- Account Details -->
+      <fieldset>
+        <legend>Account Details</legend>
+
+        <label for="username">Username <span class="required-mark">*</span></label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" required maxlength="20">
+
+        <label for="password">Password <span class="required-mark">*</span></label>
+        <input type="password" id="password" name="password" placeholder="Enter a strong password" required minlength="8">
+
+        <label for="user-id">User ID (Read-Only)</label>
+        <input type="text" id="user-id" name="user-id" value="USER-2024-12345" readonly>
+
+        <label for="promo-code">Promo Code (Disabled)</label>
+        <input type="text" id="promo-code" name="promo-code" value="EXPIRED" disabled>
+      </fieldset>
+
+      <!-- Preferences -->
+      <fieldset>
+        <legend>Preferences</legend>
+
+        <label>Account Type <span class="required-mark">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" id="personal" name="account-type" value="personal" checked required> Personal</label>
+          <label><input type="radio" id="business" name="account-type" value="business" required> Business</label>
+          <label><input type="radio" id="student"  name="account-type" value="student"  required> Student</label>
+        </div>
+
+        <label>Interests (Select all that apply)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="tech"   name="interests" value="technology"> Technology</label>
+          <label><input type="checkbox" id="sports" name="interests" value="sports">     Sports</label>
+          <label><input type="checkbox" id="music"  name="interests" value="music" checked> Music</label>
+          <label><input type="checkbox" id="travel" name="interests" value="travel">     Travel</label>
+        </div>
+
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="">-- Select a country --</option>
+          <option value="us">United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="ca">Canada</option>
+          <option value="au">Australia</option>
+          <option value="ph">Philippines</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="fav-color">Favorite Color</label>
+        <input type="color" id="fav-color" name="fav-color" value="#3498db">
+
+        <label for="satisfaction">Satisfaction Level: <span id="range-value">5</span>/10</label>
+        <input type="range" id="satisfaction" name="satisfaction" min="0" max="10" value="5"
+               oninput="document.getElementById('range-value').textContent = this.value">
+      </fieldset>
+
+      <!-- Feedback -->
+      <fieldset>
+        <legend>Feedback</legend>
+
+        <label for="feedback">Your Feedback</label>
+        <textarea id="feedback" name="feedback" placeholder="Share your thoughts with us..." maxlength="500"></textarea>
+        <p class="info-text" style="color: white;">Maximum 500 characters</p>
+      </fieldset>
+
+      <!-- File Upload -->
+      <fieldset>
+        <legend>File Upload</legend>
+
+        <label for="profile-pic">Profile Picture</label>
+        <input type="file" id="profile-pic" name="profile-pic" accept="image/*">
+        <p class="info-text" style="color: white;">Accepted formats: JPG, PNG, GIF (Max 5MB)</p>
+      </fieldset>
+
+      <!-- Buttons  ─  Submit value changed to "Register" per instructions -->
+      <div class="button-group">
+        <input type="submit" value="Register">
+        <input type="reset"  value="Reset Form">
+      </div>
+
+    </form>
+  </div><!-- forms-container -->
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>&copy; 2026 Hannah Leah N. Fabracuer. All Rights Reserved.</p>
+  <p class="small">Designed for learning purposes &nbsp;|&nbsp; BSIT @ University of Mindanao</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
